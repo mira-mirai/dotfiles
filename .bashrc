@@ -75,6 +75,23 @@ fi
 # linux: let `less` open archives and other non-text files
 [ -x /usr/bin/lesspipe ] && eval "$(SHELL=/bin/sh lesspipe)"
 
+# fzf, if installed: Ctrl-R fuzzy-searches history, Ctrl-T inserts a file path,
+# Alt-C (or Esc then c) cds into a folder
+if command -v fzf >/dev/null; then
+  # --color=16 uses the terminal's own 16 colors, so fzf follows the Gruvbox theme everywhere
+  export FZF_DEFAULT_OPTS='--color=16 --height=40% --layout=reverse --border'
+  if __fzf_init=$(fzf --bash 2>/dev/null); then
+    # fzf 0.48+ (homebrew) prints its own setup
+    eval "$__fzf_init"
+  else
+    # older fzf from apt (ubuntu 24.04 has 0.44) ships the key bindings as a file
+    for f in /usr/share/doc/fzf/examples/key-bindings.bash /usr/share/fzf/key-bindings.bash; do
+      if [ -r "$f" ]; then source "$f"; break; fi
+    done
+  fi
+  unset __fzf_init f
+fi
+
 # lets keep aliases in their own file
 echo "loading ~/.aliases"
 source ~/.aliases

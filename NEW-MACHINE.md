@@ -33,7 +33,7 @@ settings that need `sudo` and steps done once per machine.
 - Switch to a current bash (macOS ships bash 3.2 from 2007; the servers run bash 5).
   On Intel Macs use `/usr/local/bin/bash` instead of `/opt/homebrew/bin/bash`:
   ```bash
-  brew install bash bash-completion@2
+  brew install bash bash-completion@2 fzf
   echo /opt/homebrew/bin/bash | sudo tee -a /etc/shells   # allow it as a login shell
   chsh -s /opt/homebrew/bin/bash                          # make it yours
   ```
@@ -48,7 +48,7 @@ settings that need `sudo` and steps done once per machine.
 
 1. Install the basics first:
    ```bash
-   sudo apt install git vim
+   sudo apt install git vim fzf
    ```
 2. Set the hostname, so the prompt shows the right name:
    ```bash
