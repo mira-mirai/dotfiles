@@ -1,6 +1,8 @@
 [user]
-	name = mirai
-	email = mirahatesspam+git@proton.me
+	# name and email are NOT set here: each machine sets its own in ~/.gitconfig.local
+	# (setup.sh asks), so personal details never end up on a work laptop or vice versa.
+	# with no identity set, refuse to commit instead of guessing one from user@host
+	useConfigOnly = true
 [init]
 	defaultBranch = main
 [color]
@@ -10,5 +12,5 @@
 [core]
 	excludesfile = ~/.gitignore_global
 [include]
-	# per-machine overrides (e.g. a work email), not in the repo. skipped if missing
+	# this machine's name and email, plus other per-machine settings. not in the repo
 	path = ~/.gitconfig.local

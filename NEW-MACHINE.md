@@ -13,11 +13,13 @@ settings that need `sudo` and steps done once per machine.
    Use https on a machine without a GitHub key. Existing dotfiles are renamed to `.bak`;
    check them for anything worth keeping.
 2. Open a new shell (or log out and back in over SSH) to load everything.
-3. Optional, machine-specific files that are not in the repo:
-   - `~/.gitconfig.local`: a different git email, e.g. on a work machine
-     ```ini
-     [user]
-     	email = you@work.example
+3. Machine-specific files that are not in the repo:
+   - `~/.gitconfig.local`: this machine's git name and email. The repo has none, so personal
+     details never reach a work laptop. `setup.sh` asks for them (use the work email on a work
+     laptop) or keeps the ones from an existing `~/.gitconfig`. Until they're set, git refuses
+     to commit. To set or change them later:
+     ```bash
+     git config --file ~/.gitconfig.local user.email you@example.com
      ```
    - `~/.path.local`: extra PATH entries, e.g. `path_add /opt/some-tool/bin`
    - `~/.bashrc.local`: aliases, functions and environment variables for this machine only
