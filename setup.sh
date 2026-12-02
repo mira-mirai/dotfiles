@@ -26,34 +26,58 @@ for f in .bashrc .bash_profile .aliases .path .vimrc .gitignore_global .gitconfi
   link "$f" "$HOME/$f"
 done
 
-# Claude Code status line (same colors as the prompt). only the statusLine setting is touched:
-# it's added to ~/.claude/settings.json if missing, and left alone if the machine already has one
+# Claude Code status line (same colors as the prompt). only the statusLine setting is touched.
+# missing: it's added. a different one (yours or your company's): you're asked first, and
+# the settings file is backed up before replacing. not run from a terminal: left alone
 if command -v claude >/dev/null || [ -d "$HOME/.claude" ]; then
   mkdir -p "$HOME/.claude"
   link claude/statusline.py "$HOME/.claude/statusline.py"
-  python3 -I - "$HOME/.claude/settings.json" <<'EOF'
+
+  settings="$HOME/.claude/settings.json"
+  # `check` exits 0 = already ours, 1 = missing, 2 = a different one; `set` writes ours
+  statusline_setting='
 import json, os, sys
-path = sys.argv[1]
-want = {"type": "command", "command": "python3 ~/.claude/statusline.py"}
+mode, path = sys.argv[1], sys.argv[2]
 try:
     with open(path) as f:
         settings = json.load(f)
 except FileNotFoundError:
     settings = {}
 current = settings.get("statusLine")
-if current is None:
-    settings["statusLine"] = want
-    tmp = path + ".tmp"
-    with open(tmp, "w") as f:
-        json.dump(settings, f, indent=2)
-        f.write("\n")
-    os.replace(tmp, path)
-    print("added the status line to ~/.claude/settings.json")
-elif current.get("command", "").endswith("/.claude/statusline.py"):
-    print("ok: status line already set in ~/.claude/settings.json")
-else:
-    print("note: ~/.claude/settings.json already has a different status line; left it alone")
-EOF
+if mode == "check":
+    if current is None:
+        sys.exit(1)
+    command = current.get("command", "") if isinstance(current, dict) else str(current)
+    if command.endswith("/.claude/statusline.py"):
+        sys.exit(0)
+    print("this machine has a different Claude Code status line: " + command)
+    sys.exit(2)
+settings["statusLine"] = {"type": "command", "command": "python3 ~/.claude/statusline.py"}
+tmp = path + ".tmp"
+with open(tmp, "w") as f:
+    json.dump(settings, f, indent=2)
+    f.write("\n")
+os.replace(tmp, path)
+'
+  python3 -I -c "$statusline_setting" check "$settings"
+  case $? in
+    0) echo "ok: status line already set in ~/.claude/settings.json" ;;
+    1) python3 -I -c "$statusline_setting" set "$settings" && echo "added the status line to ~/.claude/settings.json" ;;
+    2)
+      answer=n
+      if [ -t 0 ]; then
+        read -r -p "replace it with the dotfiles status line? [y/N] " answer
+      fi
+      if [[ $answer == [yY]* ]]; then
+        cp "$settings" "$settings.bak"
+        python3 -I -c "$statusline_setting" set "$settings" &&
+          echo "replaced the status line (old settings saved as ~/.claude/settings.json.bak)"
+      else
+        echo "left the existing status line alone"
+      fi
+      ;;
+  esac
+  unset settings statusline_setting answer
 fi
 
 # macOS: turn off Terminal.app's separate per-tab histories so every tab shares ~/.bash_history
