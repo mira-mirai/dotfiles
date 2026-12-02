@@ -1,3 +1,5 @@
+# machine specicfic (e.g. work) aliases go into ~/.bashrc.local
+
 # common command aliases
 alias rm='rm -i'        # ask before deleting
 alias cp='cp -i'        # ask before overwriting

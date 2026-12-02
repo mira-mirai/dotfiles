@@ -20,6 +20,8 @@ settings that need `sudo` and steps done once per machine.
      	email = you@work.example
      ```
    - `~/.path.local`: extra PATH entries, e.g. `path_add /opt/some-tool/bin`
+   - `~/.bashrc.local`: aliases, functions and environment variables for this machine only
+     (e.g. work tools). Loaded last, so it can override anything from the repo.
 4. Optional, to push from this machine: make its own SSH key (don't copy another
    machine's private key), add the public key to GitHub, then switch the repo to SSH.
    ```bash

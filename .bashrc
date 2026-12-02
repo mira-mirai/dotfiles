@@ -108,3 +108,10 @@ else
 fi
 PS1='\n\[\e[1;34m\]\w\[\e[0;33m\]$(__git_branch)\[\e[0m\]  '"$__host"'\n\$ '
 unset __host
+
+# machine-specific aliases, functions and env vars (e.g. work tools). not in the repo.
+# loaded last so it can override anything above
+if [ -f ~/.bashrc.local ]; then
+  echo "loading ~/.bashrc.local"
+  source ~/.bashrc.local
+fi
