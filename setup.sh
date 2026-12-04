@@ -133,18 +133,19 @@ if [[ $OSTYPE == darwin* ]] && [ ! -e "$HOME/.bash_sessions_disable" ]; then
   echo "created ~/.bash_sessions_disable (one shared history for all Terminal tabs)"
 fi
 
-# macOS: install the Gruvbox Dark Terminal.app profile and make it the default for new windows.
-# (rebuild the profile after editing colors: osascript -l JavaScript terminal/make-gruvbox-dark.js "terminal/Gruvbox Dark.terminal")
+# macOS: install the Gruvbox Dark Tweaked Terminal.app profile (Gruvbox with truer green, cyan
+# and blue) and make it the default for new windows. to change its colors, see
+# terminal/make-gruvbox-dark-tweaked.js
 if [[ $OSTYPE == darwin* ]]; then
-  if ! defaults read com.apple.Terminal "Window Settings" 2>/dev/null | grep -q '"Gruvbox Dark"'; then
-    open "$SCRIPT_DIR/terminal/Gruvbox Dark.terminal"   # importing it also opens one window
+  if ! defaults read com.apple.Terminal "Window Settings" 2>/dev/null | grep -q '"Gruvbox Dark Tweaked"'; then
+    open "$SCRIPT_DIR/terminal/Gruvbox Dark Tweaked.terminal"   # importing it also opens one window
     sleep 2
-    echo "imported the Gruvbox Dark Terminal profile"
+    echo "imported the Gruvbox Dark Tweaked Terminal profile"
   fi
   osascript -e 'tell application "Terminal"
-    set default settings to settings set "Gruvbox Dark"
-    set startup settings to settings set "Gruvbox Dark"
-  end tell' && echo "ok: Gruvbox Dark is the default Terminal profile"
+    set default settings to settings set "Gruvbox Dark Tweaked"
+    set startup settings to settings set "Gruvbox Dark Tweaked"
+  end tell' && echo "ok: Gruvbox Dark Tweaked is the default Terminal profile"
 fi
 
 # ~/.path.local is for PATH entries specific to this machine and is not part of the repo

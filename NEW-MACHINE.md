@@ -44,7 +44,8 @@ settings that need `sudo` and steps done once per machine.
   New Terminal windows then start bash 5. Scripts starting with `#!/bin/bash` still use 3.2.
 - Optional: `brew install glow` (a terminal Markdown viewer), then rerun `./setup.sh` to link its
   config (the `tokyo-night` style). Use it with `glow -p README.md`.
-- `setup.sh` imports the Gruvbox Dark Terminal profile and makes it the default.
+- `setup.sh` imports the Gruvbox Dark Tweaked Terminal profile (Gruvbox with truer green, cyan
+  and blue) and makes it the default.
   Windows that were already open keep their old look until closed.
 - `setup.sh` turns off Terminal's per-tab history. After closing the tabs that were open
   before setup, the old history folder can go: `command rm -r ~/.bash_sessions`
