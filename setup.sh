@@ -21,6 +21,40 @@ link() {
   echo "linked: $target -> $src"
 }
 
+# git identity: the repo's .gitconfig has no name or email, so each machine keeps its own in
+# ~/.gitconfig.local. before replacing a real ~/.gitconfig, carry its identity over
+if [ -f "$HOME/.gitconfig" ] && [ ! -L "$HOME/.gitconfig" ] && command -v git >/dev/null; then
+  kept=
+  for key in user.name user.email user.signingkey; do
+    old=$(git config --file "$HOME/.gitconfig" "$key")
+    if [ -n "$old" ] && [ -z "$(git config --file "$HOME/.gitconfig.local" "$key" 2>/dev/null)" ]; then
+      git config --file "$HOME/.gitconfig.local" "$key" "$old"
+      kept="$kept $key"
+    fi
+  done
+  [ -n "$kept" ] && echo "kept this machine's git$kept in ~/.gitconfig.local"
+  unset kept key old
+fi
+# still no identity: ask (only when run from a terminal). blank answers leave it unset,
+# and git then refuses to commit until one is set
+if command -v git >/dev/null; then
+  for key in user.name user.email; do
+    if [ -z "$(git config --file "$HOME/.gitconfig.local" "$key" 2>/dev/null)" ]; then
+      answer=
+      if [ -t 0 ]; then
+        read -r -p "git $key for THIS machine (work email on a work laptop; blank to skip): " answer
+      fi
+      if [ -n "$answer" ]; then
+        git config --file "$HOME/.gitconfig.local" "$key" "$answer"
+        echo "saved git $key in ~/.gitconfig.local"
+      else
+        echo "note: git $key not set; commits fail until: git config --file ~/.gitconfig.local $key '...'"
+      fi
+    fi
+  done
+  unset key answer
+fi
+
 # dotfiles in ~
 for f in .bashrc .bash_profile .aliases .path .vimrc .gitignore_global .gitconfig .inputrc; do
   link "$f" "$HOME/$f"
