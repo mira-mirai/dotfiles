@@ -40,6 +40,8 @@ settings that need `sudo` and steps done once per machine.
   chsh -s /opt/homebrew/bin/bash                          # make it yours
   ```
   New Terminal windows then start bash 5. Scripts starting with `#!/bin/bash` still use 3.2.
+- Optional: `brew install glow` (a terminal Markdown viewer), then rerun `./setup.sh` to link its
+  config (the `tokyo-night` style). Use it with `glow -p README.md`.
 - `setup.sh` imports the Gruvbox Dark Terminal profile and makes it the default.
   Windows that were already open keep their old look until closed.
 - `setup.sh` turns off Terminal's per-tab history. After closing the tabs that were open
@@ -52,6 +54,9 @@ settings that need `sudo` and steps done once per machine.
    ```bash
    sudo apt install git vim fzf
    ```
+   Optional: glow (a terminal Markdown viewer). I believe it is not in Ubuntu's default
+   repositories; follow the install steps at https://github.com/charmbracelet/glow, then rerun
+   `./setup.sh` to link its config.
 2. Set the hostname, so the prompt shows the right name:
    ```bash
    sudo hostnamectl set-hostname NEWNAME

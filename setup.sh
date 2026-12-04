@@ -80,6 +80,19 @@ os.replace(tmp, path)
   unset settings statusline_setting answer
 fi
 
+# glow (terminal Markdown viewer): link its config if glow is installed (rerun this script after
+# installing it). macOS reads ~/Library/Preferences/glow, Linux reads ~/.config/glow
+if command -v glow >/dev/null; then
+  if [[ $OSTYPE == darwin* ]]; then
+    glow_dir="$HOME/Library/Preferences/glow"
+  else
+    glow_dir="${XDG_CONFIG_HOME:-$HOME/.config}/glow"
+  fi
+  mkdir -p "$glow_dir"
+  link glow/glow.yml "$glow_dir/glow.yml"
+  unset glow_dir
+fi
+
 # macOS: turn off Terminal.app's separate per-tab histories so every tab shares ~/.bash_history
 if [[ $OSTYPE == darwin* ]] && [ ! -e "$HOME/.bash_sessions_disable" ]; then
   touch "$HOME/.bash_sessions_disable"
